@@ -2,9 +2,8 @@ import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
 
-// Only real fashion, clothing, footwear & accessories categories (no groceries, furniture, or makeup)
+// Only real fashion, clothing, footwear & accessories categories (no shirts, groceries, furniture, or makeup)
 const FASHION_CATEGORIES = [
-  "mens-shirts",
   "womens-dresses",
   "tops",
   "mens-shoes",
