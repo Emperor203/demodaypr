@@ -1,4 +1,5 @@
 import Header from "./components/Header/Header";
+import HomeSearch from "./components/HomeSearch";
 import Image from "next/image";
 import NewWek from "./components/NewWek/NewWek";
 import Footer from "./components/Footer/Footer";
@@ -31,14 +32,7 @@ export default function Home() {
                 </li>
               </ul>
 
-              <div className="relative group w-full max-w-[280px]">
-                <div className="absolute inset-y-0 left-3 flex items-center">&#128269;</div>
-                <input
-                  type="text"
-                  placeholder="Поиск"
-                  className="w-full py-3 pl-10 pr-4 text-sm outline-none focus:ring-1 border border-[var(--color-border)] bg-[var(--color-surface)]"
-                />
-              </div>
+              <HomeSearch />
 
               <div className="pt-4">
                 <h1 className="max-w-[360px] text-[44px] font-black uppercase italic leading-[0.8] tracking-tighter opacity-90 sm:max-w-[430px] sm:text-[56px] lg:max-w-[500px] lg:text-[64px] xl:text-[72px]">
@@ -46,7 +40,7 @@ export default function Home() {
                 </h1>
 
                 <div className="mt-6 text-[14px] font-medium text-[var(--color-muted)]">
-                  Лето <br /> 2024
+                  Весна / Лето <br /> 2026
                 </div>
               </div>
             </div>

@@ -21,11 +21,16 @@ function providerIfConfigured(provider, idName, secretName) {
 }
 
 const isNetlify = process.env.NETLIFY === "true";
+const isVercel = Boolean(process.env.VERCEL);
 const isDev = process.env.NODE_ENV !== "production";
 const inferredAuthUrl =
-  process.env.AUTH_URL || process.env.DEPLOY_PRIME_URL || process.env.DEPLOY_URL || process.env.URL;
+  process.env.AUTH_URL ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "") ||
+  process.env.DEPLOY_PRIME_URL ||
+  process.env.DEPLOY_URL ||
+  process.env.URL;
 
-// Netlify provides URL/DEPLOY_* vars; map them to AUTH_URL for NextAuth v5.
+// Map hosting URL vars to AUTH_URL for NextAuth v5.
 if (!process.env.AUTH_URL && inferredAuthUrl) {
   process.env.AUTH_URL = inferredAuthUrl;
 }
@@ -37,7 +42,13 @@ const providers = [
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers,
-  trustHost: isNetlify || isDev,
+  trustHost: true,
+  secret:
+    process.env.AUTH_SECRET ||
+    process.env.NEXTAUTH_SECRET ||
+    (isNetlify || isVercel || isDev
+      ? "demodaypr-demo-secret-set-auth-secret-in-env"
+      : undefined),
   session: {
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60,
